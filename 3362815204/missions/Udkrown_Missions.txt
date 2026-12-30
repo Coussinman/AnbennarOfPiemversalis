@@ -1,0 +1,530 @@
+Y88_missions_1 = {
+	slot = 1
+	generic = no
+	ai = yes 
+	potential = {
+		tag = Y88
+	}
+	has_country_shield = yes
+
+
+    Y88_fortification_of_patu = {
+        icon = mission_temple_patronage
+        position = 3
+        required_missions = { Y88_unification_of_himphatis }
+
+        provinces_to_highlight = {
+            province_id = 4775
+        }
+
+        trigger = {
+            has_estate_privilege = estate_nobles_development_of_castles
+            4775 = { base_manpower = 5 }
+        }
+
+        effect = {
+            simple_dynamic_effect = {
+				first_custom_tooltip = Y63_repopulate_rune_workshops_tt #Need changement pour Himphat
+				first_limit = "4775 = { has_building = ramparts }"
+				first_effect = "change_estate_land_share = { estate = all share = -5 }"
+				second_limit = "4775 = { NOT = { has_building = ramparts } }"
+				second_effect = "
+					4775 = {
+						add_building_construction = {
+							building = ramparts
+							speed = 0.5
+							cost = 0.25
+						}
+					}
+				"
+			}
+        }
+    }
+    Y88_the_defensive_stance = {
+        icon = mission_conquer_50_development
+        position = 4
+        required_missions = { Y88_fortification_of_patu }
+
+        trigger = {
+            OR = {
+                AND = {
+                    has_idea_group = defensive_ideas
+                    has_idea = fish_in_a_barrel #3rd idea ~600 mana
+                }
+                AND = {
+                    has_idea_group = festung0
+                    has_idea = festung6 #3rd idea ~600 mana
+                }
+            }
+        }
+
+        effect  = {
+            4775 = {
+                add_province_modifier = { 
+                    name = exeptional_garrison_to_defend_skies
+                    duration = -1
+                }
+            }
+        }
+        
+
+    }
+    Y88_abjuration_project_I = {
+        icon = mission_gain_mana
+        position = 6
+        required_missions = { Y88_the_defensive_stance Y88_mage_tower_of_patu }
+    
+        trigger = {
+            at_least_magic_project_level = { project = magical_fortress level = 1 }
+        }    
+    }
+    Y88_abjuration_project_II = {
+        icon = mission_jawal_silver_mine
+        position = 8
+        required_missions = { Y88_abjuration_project_I }
+
+        trigger = {
+            at_least_magic_project_level = { project = magical_fortress level = 2 }
+        }
+    }
+    Y88_abjuration_project_III = {
+        icon = mission_jawal_silver_mine
+        position = 9
+        required_missions = { Y88_abjuration_project_II }
+
+        trigger = {
+            at_least_magic_project_level = { project = magical_fortress level = 3 }
+        }
+    }
+    Y88_the_shield_of_the_dwarf_king = {
+        icon = mission_monarch_in_throne_room
+        position = 14
+        required_missions = { Y88_abjuration_project_III Y88_verkal_dromak Y88_grostunad Y88_tuwad_dumankon Y88_burry_thier_secrets }
+    }
+}
+Y88_missions_2 = {
+    slot = 2
+    generic = no
+    ai = yes
+    potential = {
+        tag = Y88
+    }
+    has_country_shield = yes
+
+    Y88_our_play_in_the_civil_war = {
+        icon = mission_persian_soldiers
+        position = 1
+        required_missions = { }
+
+        trigger = {
+            custom_trigger_tooltip = {
+                tooltip = Y63_intercession_2_tt
+                OR = {
+                    has_country_modifier = Y63_final_offensive
+                    AND = {
+                        Y63 = {
+                            has_country_flag = Y63_mo_hoang_angy_flag
+                        }
+                        NOT = { Y88 = { is_at_war = yes } }
+                    }
+                }
+            }
+        }
+        
+        effect = {
+            if = {
+				limit = { NOT = { has_country_flag = Y63_mo_hoang_angy_flag } }
+				Y63 = {
+                        every_subject_country = {
+                        limit = { primary_culture = hinphat }
+                        add_manpower = 5
+                    }
+                }
+			}
+        }
+    }
+
+    Y88_unification_of_himphatis = {
+        icon = mission_persian_soldiers
+        position = 2
+        required_missions = { Y88_our_play_in_the_civil_war }
+
+        provinces_to_highlight = {
+			OR = {
+				is_capital_of = Y87
+				is_capital_of = Y56
+			}
+			owner = {
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = 150
+					}
+				}
+			} 
+        }
+
+        trigger = {
+            NOT = { has_country_modifier = Y63_final_offensive }
+            Y87 = {
+                is_subject_of = Y63
+                has_opinion = {
+                    who = ROOT
+                    value = 150
+                }
+                NOT = { has_country_modifier = Y63_final_offensive }
+            }
+            Y56 = {
+                is_subject_of = Y63
+                has_opinion = {
+                    who = ROOT
+                    value = 150
+                }
+                NOT = { has_country_modifier = Y63_final_offensive }
+            }
+            OR = {
+                advisor = diplomat
+                advisor = statesman
+            }
+        }
+        
+        effect = {
+            Y88 = {
+				inherit = Y87
+				inherit = Y56
+			}
+			create_subject = {
+				subject_type = patronate
+				subject = Y88
+			}
+			hinphat_area = {
+				set_local_autonomy = 0
+			}
+			phakphon_area = {
+				set_local_autonomy = 0
+			}
+			4942 = {
+				set_local_autonomy = 0
+			}
+        }   
+    }
+    Y88_development_of_our_farmland = {
+        icon = mission_pol_breadbasket_europe
+        position = 3
+        required_missions = { Y88_unification_of_himphatis }
+
+        provinces_to_highlight = {
+			culture = hinphat
+			NOT = { development = 8 }
+		}
+		
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = Y63_surface_farmers_tt
+				thidinkai_region = {
+					type = all
+					OR = {
+						NOT = { culture = hinphat }
+						development = 8
+					}
+				}
+			}
+		}
+        effect = {
+			custom_tooltip = Y63_surface_farmers_effect_tt
+			hidden_effect = {
+				thidinkai_region = {
+					limit = { culture = hinphat }
+					add_dwarven_minority_size_effect = yes
+				}
+			}
+			hidden_effect = { country_event = { id = 6014 days = 365 } } #Event to gain 50admin or 0.5 years of income
+		}
+    }
+    Y88_patu_shield_of_ozovar = {
+        icon = mission_advance_to_kalyana
+        position = 4
+        required_missions = { Y88_development_of_our_farmland }
+
+        provinces_to_highlight = {
+            province_id = 4775
+        }
+
+        trigger = {
+            4775 = {
+                num_of_times_expanded_infrastructure = 1
+                NOT = { has_construction = any }
+            }
+            
+        }
+        effect = {
+            hidden_effect = {
+                4775 = {
+                    add_building_construction = {
+                        building = ramparts
+                        speed = 0.75
+                        cost = 0
+                    }
+                }
+            }
+        }
+    }
+    Y88_mage_tower_of_patu = {
+        icon = mission_empowerment
+        position = 5
+        required_missions = { Y88_patu_shield_of_ozovar }
+
+        trigger = {
+			has_estate_privilege = estate_mages_magocratic_administration
+            has_estate_privilege = estate_mages_development_of_mage_towers
+			OR = {
+				ruler_is_powerful_mage = yes
+				has_cast_ward = yes
+                estate_loyalty = {
+                    estate = estate_mages
+                    loyalty = 60
+                }
+                court_mage = 2
+			}
+            4775 = {
+                NOT = { has_construction = any }
+            }
+            treasury = 100
+		}
+
+        effect = {
+            simple_dynamic_effect = {
+				first_custom_tooltip = Y63_repopulate_rune_workshops_tt #Need changement pour Himphat
+				first_limit = "4775 = { has_building = mage_tower }"
+				first_effect = "change_estate_land_share = { estate = all share = -5 }"
+				second_limit = "4775 = { NOT = { has_building = mage_tower } }"
+				second_effect = "
+					4775 = {
+						add_building_construction = {
+							building = mage_tower
+							speed = 0.5
+							cost = 0.25
+						}
+					}
+				"
+			}
+        }
+
+    }
+    Y88_symbiotic_production = {
+        icon = mission_peasantry
+        position = 6
+        required_missions = { Y88_mage_tower_of_patu }
+
+        provinces_to_highlight = {
+			culture = hinphat
+			NOT = { has_production_building_trigger = yes }
+		}
+
+        trigger = {
+			custom_trigger_tooltip = {
+				tooltip = Y63_symbiotic_production_tt
+				thidinkai_region = {
+					culture = hinphat 
+					has_production_building_trigger = yes
+				}
+			}
+		}
+		
+		effect = {
+            limit = { primary_culture = hinphat }
+            medium_increase_of_dwarven_tolerance_effect = yes
+            if = {
+                limit = { NOT = { has_country_modifier = Y63_dwarven_coexistence } }
+                add_country_modifier = {
+                    name = Y63_dwarven_coexistence
+                    duration = -1
+                }
+                if = {
+                    limit = { NOT = { has_dwarven_minority_trigger = yes } } 
+                    every_owned_province = { add_dwarven_minority_size_effect = yes }
+                }
+            }
+            #Add custom tooltip "If verkal ozvar has already validate the mission, the reward is already here"
+		}
+    }
+    Y88_jade_quest = {
+        icon = mission_dwarf_close_up
+        position = 7
+        required_missions = { Y88_symbiotic_production }
+    }
+    Y88_jade_dwarf_acceptance = {
+        icon = mission_deccanis
+        position = 8
+        required_missions = { Y88_jade_quest }
+    }
+    Y88_runic_knowledge = {
+        icon = mission_science
+        position = 9
+        required_missions = { Y88_jade_dwarf_acceptance Y88_abjuration_project_II }
+    }
+    Y88_runic_knowledge_II = {
+        icon = mission_knowledge
+        position = 10
+        required_missions = { Y88_runic_knowledge Y88_abjuration_project_III Y88_bring_back_the_dwarves }
+    }
+    Y88_the_sleeper_archive_hold = {
+        icon = mission_diplomacy_missive
+        position = 12
+        required_missions = { Y88_runic_knowledge_II Y88_tales_of_the_jade_hold Y88_ward_the_corridor }
+    }
+    Y88_verkal_dromak = {
+        icon = mission_empire
+        position = 13
+        required_missions = { Y88_the_sleeper_archive_hold }
+    }
+}
+Y88_missions_3 = {
+    slot = 3
+    generic = no
+    ai = yes
+    potential = {
+        tag = Y88
+    }
+    has_country_shield = yes
+
+    Y88_seeds_of_distrust = {
+        icon = mission_new_army
+        position = 3
+        required_missions = { Y88_unification_of_himphatis }
+    }
+    Y88_the_eastern_threat = {
+        icon = mission_hills_of_gondwana
+        position = 4
+        required_missions = { Y88_seeds_of_distrust }
+    }
+    Y88_the_southern_passage = {
+        icon = mission_portuguese_interference
+        position = 5
+        required_missions = { Y88_the_eastern_threat }
+    }
+    Y88_cloak_the_phokhao_range = {
+        icon = mission_unite_home_region
+        position = 6
+        required_missions = { Y88_allure_the_harpies Y88_the_southern_passage }
+    }
+    Y88_the_mighty_xia = {
+        icon = mission_manchu_warrior
+        position = 7
+        required_missions = { Y88_cloak_the_phokhao_range }
+    }
+    Y88_locate_the_dwarves = {
+        icon = mission_buddhist_monk_praying
+        position = 8
+        required_missions = { Y88_jade_quest }
+    }
+    Y88_bring_back_the_dwarves = {
+        icon = mission_conquer_malwa_bah
+        position = 9
+        required_missions = { Y88_jade_dwarf_acceptance Y88_locate_the_dwarves }
+    }
+    Y88_integrate_the_dwarves = {
+        icon = mission_scholar_officials
+        position = 10
+        required_missions = { Y88_bring_back_the_dwarves }
+    }
+    Y88_tales_of_the_jade_hold = {
+        icon = mission_consulate_of_the_sea
+        position = 11
+        required_missions = { Y88_runic_knowledge_II Y88_integrate_the_dwarves }
+    }
+    Y88_grostunad = {
+        icon = mission_empire
+        position = 13
+        required_missions = { Y88_the_sleeper_archive_hold }
+    }
+}
+Y88_missions_4 = {
+    slot = 4
+    generic = no
+    ai = yes
+    potential = {
+        tag = Y88
+    }
+    has_country_shield = yes
+
+    Y88_allure_the_harpies = {
+        icon = mission_arise_ashes
+        position = 3
+        required_missions = { Y88_unification_of_himphatis }
+    }
+    Y88_push_through_bianfang = {
+        icon = mission_subdue_rajputana
+        position = 7
+        required_missions = { Y88_cloak_the_phokhao_range }
+    }
+    Y88_demon_hill_range = {
+        icon = mission_asian_city
+        position = 9
+        required_missions = { Y88_the_mighty_xia Y88_push_through_bianfang }
+    }
+    Y88_consolidate_our_position = {
+        icon = mission_african_gold
+        position = 10
+        required_missions = { Y88_demon_hill_range }
+    }
+    Y88_ward_the_corridor = {
+        icon = mission_se_birdmen
+        position = 11
+        required_missions = { Y88_consolidate_our_position Y88_runic_knowledge_II }
+    }
+    Y88_tuwad_dumankon = {
+        icon = mission_empire
+        position = 13
+        required_missions = { Y88_the_sleeper_archive_hold }
+    }
+}
+Y88_missions_5 = {
+    slot = 5
+    generic = no
+    ai = yes
+    potential = {
+        tag = Y88
+    }
+    has_country_shield = yes
+
+    Y88_loyalty_to_ozovar = {
+        icon = mission_have_two_subjects
+        position = 1
+    }
+    Y88_leading_the_patronates = {
+        icon = mission_gharbianss
+        position = 2
+        required_missions = { Y88_loyalty_to_ozovar }
+    }
+    Y88_fortification_of_semifire = {
+        icon = mission_arca_ore
+        position = 4
+        required_missions = { Y88_allure_the_harpies }
+    }
+    Y88_fortification_of_kholinlom = {
+        icon = mission_arca_ore
+        position = 6
+        required_missions = { Y88_the_southern_passage }
+    }
+    Y88_contact_with_the_onis = {
+        icon = mission_oni
+        position = 10
+        required_missions = { Y88_demon_hill_range }
+    }
+    Y88_extract_oni_secrets = {
+        icon = mission_artificier_experience
+        position = 11
+        required_missions = { Y88_contact_with_the_onis }
+    }
+    Y88_the_theat_to_magic = {
+        icon = all_bases_covered
+        position = 12
+        required_missions = { Y88_extract_oni_secrets }
+    }
+    Y88_burry_thier_secrets = {
+        icon = mission_swear_fealty_knight
+        position = 13
+        required_missions = { Y88_the_theat_to_magic }
+    }
+}
