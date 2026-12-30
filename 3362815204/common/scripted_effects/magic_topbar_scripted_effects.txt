@@ -1,0 +1,21 @@
+
+update_mana_bar = { #This prevents the framevar going negative and then showing 100% mana
+	if = { limit = { check_variable = { currentMana = 0 } }
+		set_variable = { which = current_mana_percent which = currentMana }
+		divide_variable = { which = current_mana_percent which = mages_mana_capacity_val }
+		multiply_variable = { current_mana_percent = 100 }
+	}
+	else = { set_variable = { current_mana_percent = 0 } }
+	update_topbar_mana_display = yes
+}
+
+update_topbar_mana_display = { #Floor current mana for the Topbar
+	set_variable = { which = currentManaTopbar which = currentMana }
+	if = {
+		limit = { check_variable = { currentManaTopbar = 0 } }
+		set_variable = { which = currentManaTopbarFrac which = currentManaTopbar }
+		modulo_variable = { currentManaTopbarFrac = 1 }
+		subtract_variable = { which = currentManaTopbar which = currentManaTopbarFrac }
+	}
+	else = { set_variable = { currentManaTopbar = 0 } }
+}

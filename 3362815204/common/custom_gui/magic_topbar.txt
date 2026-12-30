@@ -1,0 +1,59 @@
+
+custom_button = { name = topbar_magic_mana_capacity potential = { always = no } }
+custom_button = { name = icon_MANA potential = { always = no } }
+custom_button = { name = topbar_upper_left_bg4_section_magic potential = { always = no } }
+custom_text_box = { name = icon_MANA potential = { always = no } }
+custom_text_box = { name = topbar_upper_left_bg4_section_magic potential = { always = no } }
+custom_text_box = { name = topbar_magic_mana_hitbox potential = { always = no } }
+
+custom_text_box = {
+	name = topbar_magic_mana_capacity
+	potential = {
+		can_use_magic = yes
+	}
+}
+custom_icon = {
+	name = icon_MANA
+	potential = {
+		can_use_magic = yes
+	}
+}
+custom_icon = {
+	name = topbar_upper_left_bg4_section_magic
+	potential = {
+		can_use_magic = yes
+	}
+}
+custom_button = {
+	name = topbar_magic_mana_hitbox
+	potential = {
+		can_use_magic = yes
+	}
+	effect = {
+		update_magic_menu_effect = yes
+		hidden_effect = {
+			if = {
+				limit = { has_ruler_flag = is_a_vampire }
+				set_country_flag = mage_vampire
+			}
+			close_all_magic_menus = yes
+			set_country_flag = magic_menu_spellbook_flag
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = magic_menu_spellbook_abjuration_flag
+						has_country_flag = magic_menu_spellbook_conjuration_flag
+						has_country_flag = magic_menu_spellbook_divination_flag
+						has_country_flag = magic_menu_spellbook_enchantment_flag
+						has_country_flag = magic_menu_spellbook_evocation_flag
+						has_country_flag = magic_menu_spellbook_illusion_flag
+						has_country_flag = magic_menu_spellbook_necromancy_flag
+						has_country_flag = magic_menu_spellbook_transmutation_flag
+					}
+				}
+				set_country_flag = magic_menu_spellbook_divination_flag
+			}
+		}
+	}
+	tooltip = topbar_magic_mana_tt
+}
